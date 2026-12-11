@@ -222,13 +222,25 @@ While typing, these control autocomplete:
 | `za` | Fold or unfold code (`zM` folds everything, `zR` unfolds everything) |
 | `Esc` | Clear search highlights |
 
+### Buffers (open files)
+
+A buffer is a file that's open in memory. Opening another file keeps the first one open in the background, including any unsaved changes.
+
+| Keys | What it does |
+| :--- | :--- |
+| `Space Space` | Pick from your open buffers |
+| `]b` / `[b` | Next / previous buffer |
+| `Ctrl-^` or `Ctrl-6` | Jump back to the last buffer |
+| `:bd` | Close the buffer, and any split showing it |
+| `:wa` | Save every buffer |
+| `:q` | Close the window but keep the buffer open. In the last window, this quits Neovim. |
+
 ### Files, windows and terminal
 
 | Keys | What it does |
 | :--- | :--- |
 | `\` | Open or close the file tree |
 | `Ctrl-h` `Ctrl-j` `Ctrl-k` `Ctrl-l` | Move to the window left / down / up / right |
-| `]b` / `[b` | Next / previous open file |
 | <code>&#124;</code> | Open or close the terminal |
 | `Esc Esc` | Leave terminal typing mode, so <code>&#124;</code> can close it |
 

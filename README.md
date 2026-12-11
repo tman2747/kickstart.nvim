@@ -1,322 +1,158 @@
-# kickstart.nvim
+# Neovim config
 
-## Introduction
+My Neovim setup, based on [kickstart.nvim](https://github.com/nvim-lua/kickstart.nvim). It's set up for C#/Unity, TypeScript and web, Python, C/C++ and Lua.
 
-A starting point for Neovim that is:
+**To install:** get the [prerequisites](#prerequisites), follow the steps for [Linux](#linux-ubuntudebian) or [Windows](#windows), then do the [first launch](#first-launch).
 
-* Small
-* Single-file
-* Completely Documented
+Plugins, including Telescope, install themselves the first time you open Neovim. You only need to install the tools they depend on.
 
-**NOT** a Neovim distribution, but instead a starting point for your configuration.
+## Prerequisites
 
-## Installation
+| Tool | Needed for |
+| :--- | :--- |
+| **Neovim 0.13+** | Everything. Older versions give errors. |
+| **Git** | Cloning this repo, installing plugins, Git signs and Neogit |
+| **ripgrep** (`rg`) | Telescope text search and file finding |
+| **make + gcc** | Telescope's faster sorting (`telescope-fzf-native`) |
+| **tree-sitter CLI 0.26.1+** | Building the parsers for syntax highlighting |
+| **C compiler** | Building the same parsers. Linux uses gcc, Windows needs Microsoft's C++ Build Tools. |
+| **Node.js + npm** | Most language servers (TypeScript, ESLint, Tailwind, CSS, HTML, JSON, Python) |
+| **.NET 10 SDK** | C# and Unity (OmniSharp, CSharpier) |
+| **curl, tar, unzip** | Downloading and unpacking language servers and parsers |
+| **Nerd Font** | Icons |
+| **wl-clipboard / xclip** | Linux only: copy and paste with other apps (Wayland / X11) |
+| **fd** | Optional: extra Telescope features |
 
-### Install Neovim
+## Linux (Ubuntu/Debian)
 
-Kickstart.nvim targets *only* the latest
-['stable'](https://github.com/neovim/neovim/releases/tag/stable) and latest
-['nightly'](https://github.com/neovim/neovim/releases/tag/nightly) of Neovim.
-If you are experiencing issues, please make sure you have at least the latest
-stable version. Most likely, you want to install neovim via a [package
-manager](https://github.com/neovim/neovim/blob/master/INSTALL.md#install-from-package).
-To check your neovim version, run `nvim --version` and make sure it is not
-below the latest
-['stable'](https://github.com/neovim/neovim/releases/tag/stable) version. If
-your chosen install method only gives you an outdated version of neovim, find
-alternative [installation methods below](#alternative-neovim-installation-methods).
+> **Don't use `apt` for Neovim or tree-sitter.** Its versions are too old for this config.
 
-### Install External Dependencies
-
-External Requirements:
-- Basic utils: `git`, `make`, `unzip`, C Compiler (`gcc`)
-- [ripgrep](https://github.com/BurntSushi/ripgrep#installation),
-  [fd-find](https://github.com/sharkdp/fd#installation)
-- Clipboard tool (xclip/xsel/win32yank or other depending on the platform)
-- A [Nerd Font](https://www.nerdfonts.com/): optional, provides various icons
-  - if you have it set `vim.g.have_nerd_font` in `init.lua` to true
-- Emoji fonts (Ubuntu only, and only if you want emoji!) `sudo apt install fonts-noto-color-emoji`
-- Language Setup:
-  - If you want to write Typescript, you need `npm`
-  - If you want to write Golang, you will need `go`
-  - etc.
-
-> [!NOTE]
-> See [Install Recipes](#Install-Recipes) for additional Windows and Linux specific notes
-> and quick install snippets
-
-### Install Kickstart
-
-> [!NOTE]
-> [Backup](#FAQ) your previous configuration (if any exists)
-
-Neovim's configurations are located under the following paths, depending on your OS:
-
-| OS | PATH |
-| :- | :--- |
-| Linux, MacOS | `$XDG_CONFIG_HOME/nvim`, `~/.config/nvim` |
-| Windows (cmd)| `%localappdata%\nvim\` |
-| Windows (powershell)| `$env:LOCALAPPDATA\nvim\` |
-
-#### Recommended Step
-
-[Fork](https://docs.github.com/en/get-started/quickstart/fork-a-repo) this repo
-so that you have your own copy that you can modify, then install by cloning the
-fork to your machine using one of the commands below, depending on your OS.
-
-> [!NOTE]
-> Your fork's URL will be something like this:
-> `https://github.com/<your_github_username>/kickstart.nvim.git`
-
-You likely want to remove `lazy-lock.json` from your fork's `.gitignore` file
-too - it's ignored in the kickstart repo to make maintenance easier, but it's
-[recommended to track it in version control](https://lazy.folke.io/usage/lockfile).
-
-#### Clone kickstart.nvim
-
-> [!NOTE]
-> If following the recommended step above (i.e., forking the repo), replace
-> `nvim-lua` with `<your_github_username>` in the commands below
-
-<details><summary> Linux and Mac </summary>
+**1. Install the basics**
 
 ```sh
-git clone https://github.com/nvim-lua/kickstart.nvim.git "${XDG_CONFIG_HOME:-$HOME/.config}"/nvim
+sudo apt update
+sudo apt install git build-essential curl unzip ripgrep fd-find wl-clipboard xclip dotnet-sdk-10.0
 ```
 
-</details>
+If apt can't find `dotnet-sdk-10.0`, follow [Microsoft's instructions](https://learn.microsoft.com/dotnet/core/install/linux).
 
-<details><summary> Windows </summary>
-
-If you're using `cmd.exe`:
-
-```
-git clone https://github.com/nvim-lua/kickstart.nvim.git "%localappdata%\nvim"
-```
-
-If you're using `powershell.exe`
-
-```
-git clone https://github.com/nvim-lua/kickstart.nvim.git "${env:LOCALAPPDATA}\nvim"
-```
-
-</details>
-
-### Post Installation
-
-Start Neovim
+**2. Install Neovim**
 
 ```sh
-nvim
+sudo snap install nvim --classic
 ```
 
-That's it! Lazy will install all the plugins you have. Use `:Lazy` to view
-the current plugin status. Hit `q` to close the window.
+<details><summary>No snap? Use the official download instead</summary>
 
-#### Read The Friendly Documentation
-
-Read through the `init.lua` file in your configuration folder for more
-information about extending and exploring Neovim. That also includes
-examples of adding popularly requested plugins.
-
-> [!NOTE]
-> For more information about a particular plugin check its repository's documentation.
-
-
-### Getting Started
-
-[The Only Video You Need to Get Started with Neovim](https://youtu.be/m8C0Cq9Uv9o)
-
-### FAQ
-
-* What should I do if I already have a pre-existing Neovim configuration?
-  * You should back it up and then delete all associated files.
-  * This includes your existing init.lua and the Neovim files in `~/.local`
-    which can be deleted with `rm -rf ~/.local/share/nvim/`
-* Can I keep my existing configuration in parallel to kickstart?
-  * Yes! You can use [NVIM_APPNAME](https://neovim.io/doc/user/starting.html#%24NVIM_APPNAME)`=nvim-NAME`
-    to maintain multiple configurations. For example, you can install the kickstart
-    configuration in `~/.config/nvim-kickstart` and create an alias:
-    ```
-    alias nvim-kickstart='NVIM_APPNAME="nvim-kickstart" nvim'
-    ```
-    When you run Neovim using `nvim-kickstart` alias it will use the alternative
-    config directory and the matching local directory
-    `~/.local/share/nvim-kickstart`. You can apply this approach to any Neovim
-    distribution that you would like to try out.
-* What if I want to "uninstall" this configuration:
-  * See [lazy.nvim uninstall](https://lazy.folke.io/usage#-uninstalling) information
-* Why is the kickstart `init.lua` a single file? Wouldn't it make sense to split it into multiple files?
-  * The main purpose of kickstart is to serve as a teaching tool and a reference
-    configuration that someone can easily use to `git clone` as a basis for their own.
-    As you progress in learning Neovim and Lua, you might consider splitting `init.lua`
-    into smaller parts. A fork of kickstart that does this while maintaining the
-    same functionality is available here:
-    * [kickstart-modular.nvim](https://github.com/dam9000/kickstart-modular.nvim)
-  * Discussions on this topic can be found here:
-    * [Restructure the configuration](https://github.com/nvim-lua/kickstart.nvim/issues/218)
-    * [Reorganize init.lua into a multi-file setup](https://github.com/nvim-lua/kickstart.nvim/pull/473)
-
-### Install Recipes
-
-Below you can find OS specific install instructions for Neovim and dependencies.
-
-After installing all the dependencies continue with the [Install Kickstart](#install-kickstart) step.
-
-#### Windows Installation
-
-<details><summary>Windows with Microsoft C++ Build Tools and CMake</summary>
-Installation may require installing build tools and updating the run command for `telescope-fzf-native`
-
-See `telescope-fzf-native` documentation for [more details](https://github.com/nvim-telescope/telescope-fzf-native.nvim#installation)
-
-This requires:
-
-- Install CMake and the Microsoft C++ Build Tools on Windows
-
-```lua
-{'nvim-telescope/telescope-fzf-native.nvim', build = 'cmake -S. -Bbuild -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release && cmake --install build --prefix build' }
-```
-</details>
-<details><summary>Windows with gcc/make using chocolatey</summary>
-Alternatively, one can install gcc and make which don't require changing the config,
-the easiest way is to use choco:
-
-1. install [chocolatey](https://chocolatey.org/install)
-either follow the instructions on the page or use winget,
-run in cmd as **admin**:
-```
-winget install --accept-source-agreements chocolatey.chocolatey
-```
-
-2. install all requirements using choco, exit the previous cmd and
-open a new one so that choco path is set, and run in cmd as **admin**:
-```
-choco install -y neovim git ripgrep wget fd unzip gzip mingw make
-```
-</details>
-<details><summary>WSL (Windows Subsystem for Linux)</summary>
-
-```
-wsl --install
-wsl
-sudo add-apt-repository ppa:neovim-ppa/unstable -y
-sudo apt update
-sudo apt install make gcc ripgrep unzip git xclip neovim
-```
-</details>
-
-#### Linux Install
-<details><summary>Ubuntu Install Steps</summary>
-
-```
-sudo add-apt-repository ppa:neovim-ppa/unstable -y
-sudo apt update
-sudo apt install make gcc ripgrep unzip git xclip neovim
-```
-</details>
-<details><summary>Debian Install Steps</summary>
-
-```
-sudo apt update
-sudo apt install make gcc ripgrep unzip git xclip curl
-
-# Now we install nvim
-curl -LO https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.tar.gz
-sudo rm -rf /opt/nvim-linux-x86_64
-sudo mkdir -p /opt/nvim-linux-x86_64
-sudo chmod a+rX /opt/nvim-linux-x86_64
+```sh
+curl -fLO https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.tar.gz
 sudo tar -C /opt -xzf nvim-linux-x86_64.tar.gz
-
-# make it available in /usr/local/bin, distro installs to /usr/bin
-sudo ln -sf /opt/nvim-linux-x86_64/bin/nvim /usr/local/bin/
-```
-</details>
-<details><summary>Fedora Install Steps</summary>
-
-```
-sudo dnf install -y gcc make git ripgrep fd-find unzip neovim
-```
-</details>
-
-<details><summary>Arch Install Steps</summary>
-
-```
-sudo pacman -S --noconfirm --needed gcc make git ripgrep fd unzip neovim
-```
-</details>
-
-### Alternative neovim installation methods
-
-For some systems it is not unexpected that the [package manager installation
-method](https://github.com/neovim/neovim/blob/master/INSTALL.md#install-from-package)
-recommended by neovim is significantly behind. If that is the case for you,
-pick one of the following methods that are known to deliver fresh neovim versions very quickly.
-They have been picked for their popularity and because they make installing and updating
-neovim to the latest versions easy. You can also find more detail about the
-available methods being discussed
-[here](https://github.com/nvim-lua/kickstart.nvim/issues/1583).
-
-
-<details><summary>Bob</summary>
-
-[Bob](https://github.com/MordechaiHadad/bob) is a Neovim version manager for
-all plattforms. Simply install
-[rustup](https://rust-lang.github.io/rustup/installation/other.html),
-and run the following commands:
-
-```bash
-rustup default stable
-rustup update stable
-cargo install bob-nvim
-bob use stable
+echo 'export PATH="$PATH:/opt/nvim-linux-x86_64/bin"' >> ~/.bashrc
 ```
 
 </details>
 
-<details><summary>Homebrew</summary>
+**3. Install Node.js**
 
-[Homebrew](https://brew.sh) is a package manager popular on Mac and Linux.
-Simply install using [`brew install`](https://formulae.brew.sh/formula/neovim).
-
-</details>
-
-<details><summary>Flatpak</summary>
-
-Flatpak is a package manager for applications that allows developers to package their applications
-just once to make it available on all Linux systems. Simply [install flatpak](https://flatpak.org/setup/)
-and setup [flathub](https://flathub.org/setup) to [install neovim](https://flathub.org/apps/io.neovim.nvim).
-
-</details>
-
-<details><summary>asdf and mise-en-place</summary>
-
-[asdf](https://asdf-vm.com/) and [mise](https://mise.jdx.dev/) are tool version managers,
-mostly aimed towards project-specific tool versioning. However both support managing tools
-globally in the user-space as well:
-
-<details><summary>mise</summary>
-
-[Install mise](https://mise.jdx.dev/getting-started.html), then run:
-
-```bash
-mise plugins install neovim
-mise use neovim@stable
+```sh
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.41.0/install.sh | bash
 ```
 
-</details>
+**4. Open a new terminal**, then install Node and the tree-sitter CLI
 
-<details><summary>asdf</summary>
-
-[Install asdf](https://asdf-vm.com/guide/getting-started.html), then run:
-
-```bash
-asdf plugin add neovim
-asdf install neovim stable
-asdf set neovim stable --home
-asdf reshim neovim
+```sh
+nvm install --lts
+npm install -g tree-sitter-cli
 ```
 
-</details>
+**5. Install the font**
 
-</details>
+```sh
+curl -fLo /tmp/JetBrainsMono.zip https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip
+mkdir -p ~/.local/share/fonts/JetBrainsMono
+unzip -o /tmp/JetBrainsMono.zip -d ~/.local/share/fonts/JetBrainsMono
+fc-cache -f
+```
+
+Then set your terminal's font to **JetBrainsMono Nerd Font**.
+
+**6. Get this config**
+
+```sh
+# Only if you already have a config: back it up first
+mv ~/.config/nvim ~/.config/nvim.bak
+
+git clone https://github.com/tman2747/kickstart.nvim.git ~/.config/nvim
+```
+
+Now go to [First launch](#first-launch).
+
+## Windows
+
+> These steps haven't been tested on a real Windows machine yet.
+
+**1. Install Neovim and Chocolatey.** Open PowerShell **as administrator**:
+
+```powershell
+winget install -e --id Neovim.Neovim
+winget install -e --id Chocolatey.Chocolatey
+```
+
+> **Don't use Chocolatey for Neovim.** Its version can be too old for this config.
+
+**2. Install everything else.** Close that window, then open a new PowerShell **as administrator**:
+
+```powershell
+choco install -y git ripgrep fd unzip 7zip nodejs-lts dotnet-10.0-sdk tree-sitter make mingw nerd-fonts-JetBrainsMono visualstudio2026buildtools visualstudio2026-workload-vctools
+```
+
+The C++ Build Tools are a large download, so this takes a while.
+
+**3. Set the font.** In Windows Terminal, go to Settings → your profile → Appearance and choose **JetBrainsMono Nerd Font**.
+
+**4. Get this config.** Open a new, normal PowerShell:
+
+```powershell
+# Only if you already have a config: back it up first
+Rename-Item "$env:LOCALAPPDATA\nvim" nvim.bak
+
+git clone https://github.com/tman2747/kickstart.nvim.git "$env:LOCALAPPDATA\nvim"
+```
+
+Now go to [First launch](#first-launch).
+
+## First launch
+
+1. Run `nvim` and wait a few minutes. It installs plugins, builds parsers and downloads language servers. **OmniSharp will fail, which is expected** (see below).
+2. Restart Neovim, then install the tools that aren't automatic:
+
+   ```vim
+   :MasonInstall clangd pyright html-lsp css-lsp prettier omnisharp@v1.39.15
+   ```
+
+3. Restart once more and run `:checkhealth`. Fix any errors under `nvim-treesitter` or `telescope`. Most other warnings are about optional tools.
+
+**Why OmniSharp fails:** as of December 2026, Mason looks for the wrong filename for OmniSharp v2.0.0 ([fix pending](https://github.com/mason-org/mason-registry/pull/18206)). Installing v1.39.15 avoids it. Once that's fixed, use `:MasonInstall omnisharp` instead.
+
+**Unity projects:** OmniSharp needs the project's `.csproj` files. If they're missing, go to Edit → Preferences → External Tools in Unity and click **Regenerate project files**.
+
+## Updating
+
+| To | Do this |
+| :--- | :--- |
+| Update plugins | `:Lazy update`, restart, then commit `lazy-lock.json` |
+| Undo a plugin update | `git restore lazy-lock.json`, then `:Lazy restore` |
+| Update language servers | `:Mason`, then press `U` |
+| Sync another computer | `git pull`, then `:Lazy restore` |
+
+## Troubleshooting
+
+| Problem | Fix |
+| :--- | :--- |
+| Icons show as boxes | Set your terminal's font to the Nerd Font |
+| Error mentioning `hl_op` when copying | Neovim is older than 0.13. Check with `nvim --version`. |
+| No highlighting, or parsers won't build | Check that `tree-sitter --version` is 0.26.1 or newer. On Windows, also check that the C++ Build Tools installed. |
+| `node` or `tree-sitter` not found (Linux) | Start Neovim from a terminal where `node --version` works |
+| Telescope can't search text | Check that `rg --version` works |
+| Copy and paste doesn't work (Linux) | Install `wl-clipboard` (Wayland) or `xclip` (X11) |
+| A language server won't start | Open `:Mason` and check that it's installed |

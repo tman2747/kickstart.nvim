@@ -4,6 +4,8 @@ My Neovim setup, based on [kickstart.nvim](https://github.com/nvim-lua/kickstart
 
 **To install:** get the [prerequisites](#prerequisites), follow the steps for [Linux](#linux-ubuntudebian) or [Windows](#windows), then do the [first launch](#first-launch).
 
+**To look up shortcuts:** see [Commands](#commands).
+
 Plugins, including Telescope, install themselves the first time you open Neovim. You only need to install the tools they depend on.
 
 ## Prerequisites
@@ -156,3 +158,108 @@ Now go to [First launch](#first-launch).
 | Telescope can't search text | Check that `rg --version` works |
 | Copy and paste doesn't work (Linux) | Install `wl-clipboard` (Wayland) or `xclip` (X11) |
 | A language server won't start | Open `:Mason` and check that it's installed |
+
+## Commands
+
+Press `Space` and wait to see what you can press next. `Space ch` opens a searchable cheatsheet, and `Space sk` searches every shortcut.
+
+### Find things (Telescope)
+
+| Keys | What it does |
+| :--- | :--- |
+| `Space sf` | Find a file by name |
+| `Space sg` | Search text in the whole project |
+| `Space sw` | Search for the word under the cursor |
+| `Space /` | Search in the current file |
+| `Space s/` | Search in all open files |
+| `Space Space` | Switch between open files |
+| `Space s.` | Recent files |
+| `Space sr` | Reopen the last search |
+| `Space sd` | List errors and warnings |
+| `Space sh` | Search the help |
+| `Space sn` | Open a Neovim config file |
+
+In the results, use `Ctrl-n` / `Ctrl-p` to move, `Enter` to open, and `Ctrl-v` or `Ctrl-x` to open in a split.
+
+### Code
+
+| Keys | What it does |
+| :--- | :--- |
+| `grd` | Go to definition (`Ctrl-t` to jump back) |
+| `grr` | Find references |
+| `gri` | Go to implementation |
+| `grt` | Go to type definition |
+| `grn` | Rename |
+| `gra` | Code actions and quick fixes |
+| `K` | Show documentation |
+| `gO` / `gW` | List symbols in this file / the whole project |
+| `]d` / `[d` | Next / previous error or warning |
+| `Space q` | Put this file's errors and warnings in a list |
+| `Space f` | Format the file |
+| `Space th` | Toggle inlay hints |
+
+While typing, these control autocomplete:
+
+| Keys | What it does |
+| :--- | :--- |
+| `Ctrl-y` | Accept the suggestion |
+| `Ctrl-n` / `Ctrl-p` | Next / previous suggestion |
+| `Ctrl-Space` | Open suggestions, or show documentation |
+| `Ctrl-e` | Close suggestions |
+| `Ctrl-k` | Show the function's parameters |
+| `Tab` / `Shift-Tab` | Move between snippet fields |
+
+### Edit
+
+| Keys | What it does |
+| :--- | :--- |
+| `Ctrl-s` | Save, and format if the language supports it |
+| `gcc` | Comment a line (`gc` for a selection) |
+| `saiw)` | Surround a word with `()` |
+| `sd'` | Remove the surrounding `'` |
+| `sr)'` | Change the surrounding `()` to `'` |
+| `ci"` | Change the text inside `""` |
+| `za` | Fold or unfold code (`zM` folds everything, `zR` unfolds everything) |
+| `Esc` | Clear search highlights |
+
+### Files, windows and terminal
+
+| Keys | What it does |
+| :--- | :--- |
+| `\` | Open or close the file tree |
+| `Ctrl-h` `Ctrl-j` `Ctrl-k` `Ctrl-l` | Move to the window left / down / up / right |
+| `]b` / `[b` | Next / previous open file |
+| <code>&#124;</code> | Open or close the terminal |
+| `Esc Esc` | Leave terminal typing mode, so <code>&#124;</code> can close it |
+
+In the file tree: `a` adds, `r` renames, `c` copies, `m` moves, `T` moves to trash, `d` deletes, `H` shows hidden files, and `?` lists the rest.
+
+### Git
+
+| Keys | What it does |
+| :--- | :--- |
+| `Space gg` | Open Neogit |
+| `]c` / `[c` | Next / previous change |
+| `Space hp` | Preview a change |
+| `Space hs` | Stage or unstage a change |
+| `Space hr` | Discard a change |
+| `Space hS` / `Space hR` | Stage / discard every change in the file |
+| `Space hb` | Show who last changed this line |
+| `Space tb` | Keep showing that as you move between lines |
+| `Space hd` / `Space hD` | Compare with what's staged / the last commit |
+
+In Neogit: `s` stages, `u` unstages, `cc` commits (`Ctrl-c Ctrl-c` to finish), `P` opens push, `p` opens pull, and `q` closes.
+
+### Commands to type
+
+| Command | What it does |
+| :--- | :--- |
+| `:Lazy` | Manage plugins |
+| `:Mason` | Manage language servers and formatters |
+| `:checkhealth` | Check for problems |
+| `:lsp restart` | Restart the language servers |
+| `:ConformInfo` | See which formatter a file uses |
+| `:TSUpdate` | Update the highlighting parsers |
+| `:TodoTelescope` | List every `TODO` in the project |
+| `:DiffviewOpen` / `:DiffviewClose` | Open / close a view of all Git changes |
+| `:DiffviewFileHistory %` | Show this file's Git history |

@@ -777,7 +777,7 @@ require('lazy').setup({
         css = { 'prettier' },
         html = { 'prettier' },
         json = { 'prettier' },
-        c_sharp = { 'csharpier' },
+        cs = { 'csharpier' },
 
         -- Conform can also run multiple formatters sequentially
         -- python = { "isort", "black" },
